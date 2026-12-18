@@ -38,7 +38,7 @@
 
   - name: read yaml and take it into variable
     ansible.builtin.set_fact:
-      student_yaml: "{{ lookup('file', 'student.yaml') | from_yaml }}"
+      student_yaml: "{{ lookup('file', 'student.yaml') | from_yaml }}"  #set_fact is used when we want to define a variable dynamically
 
   - name: convert yaml to json
     ansible.builtin.debug:
@@ -63,7 +63,7 @@
 
   - name: grep for root
     ansible.builtin.shell: cat /etc/passwd | grep root
-    register: command_output
+    register: command_output   #register is used when we to output of a command into a variable
 
   - name: print the command_output
     ansible.builtin.debug:
